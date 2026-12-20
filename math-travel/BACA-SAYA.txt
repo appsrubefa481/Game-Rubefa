@@ -1,0 +1,9 @@
+RUBEFA Math Travel untuk website RUBEFA
+
+index.html  = permainan siswa      -> /math-travel/index.html
+guru.html   = dashboard guru       -> /math-travel/guru.html
+admin.html  = halaman admin        -> /math-travel/admin.html
+config.js   = alamat server Apps Script (WAJIB diisi)
+
+Server dan database tetap di Google Apps Script dan Google Sheets.
+Folder ini tidak berisi kunci jawaban, PIN, atau kata sandi.

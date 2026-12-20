@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/math-travel/config.js"></script>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin RUBEFA Math Travel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Titan+One&display=swap">
+<style>
+:root{--u:#6d35de;--u2:#4b1fae;--tinta:#2a1458;--k:#ffc928;--h:#2f9e5c;--m:#e2385a;--lilac:#f1eaff;--garis:#e3d8fb;--abu:#6b5d8f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f7f4ff;color:var(--tinta);font:600 16px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:21px}p{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--k);outline-offset:2px}
+.in{max-width:1180px;margin:auto;padding:0 18px}
+.btn{border:3px solid var(--tinta);border-radius:13px;min-height:44px;padding:6px 16px;background:var(--u);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--tinta)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}.btn.p{background:#fff;color:var(--tinta)}.btn.k{background:var(--k);color:var(--tinta)}.btn:disabled{opacity:.6}
+.kartu{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 rgba(42,20,88,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--u);color:#fff;padding:18px 0 22px;border-bottom:5px solid var(--tinta)}
+header .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header .t{flex:1}
+header small{display:block;font-weight:900;color:var(--k);letter-spacing:.02em}header h1{font-size:clamp(28px,4.4vw,42px);color:#fff}
+#akun{display:flex;gap:10px;align-items:center;font-weight:800}#akun:empty{display:none}
+</style>
+<header><div class="in"><div class="t"><small>RUBEFA Math Travel · Rumah Belajar Fatihah</small><h1>Admin</h1></div><div id="akun"></div></div></header>
+<style>
+main{padding:22px 0 50px}
+#masuk{max-width:440px;margin:30px auto;display:grid;gap:12px}
+#masuk input{width:100%;height:50px;border:3px solid var(--tinta);border-radius:13px;padding:0 14px;font-size:18px;font-weight:800;background:var(--lilac)}
+#mPin{letter-spacing:.4em}label{font-weight:900;display:block;margin-bottom:4px}
+.pesan{color:var(--m);font-weight:900}.pesan:empty{display:none}.kecil{font-size:14px;color:var(--abu)}
+</style>
+<main class="in">
+<section class="kartu" id="masuk" hidden>
+ <h2>Masuk sebagai admin</h2>
+ <div><label for="mNama">Nama</label><input id="mNama" maxlength="40" autocomplete="username"></div>
+ <div><label for="mPin">PIN</label><input id="mPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 angka"></div>
+ <p class="pesan" id="mPesan" role="alert"></p>
+ <button class="btn" id="mMasuk">Masuk</button>
+ <p class="kecil">Hanya akun dengan peran admin. Akun admin pertama dibuat lewat sheet DAFTAR_AKUN.</p>
+</section>
+<style>
+.alat{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.pil{display:flex;gap:7px;flex-wrap:wrap}.pil button{min-height:42px;min-width:44px;border:3px solid var(--tinta);border-radius:12px;background:#fff;font-weight:900;padding:4px 13px;cursor:pointer}
+.pil button[aria-pressed=true]{background:var(--k)}.alat .sp{flex:1}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi div{background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:12px 16px}
+.kpi b{display:block;font:400 clamp(28px,4vw,40px)/1.1 "Titan One",sans-serif}.kpi span{font-size:14px;font-weight:800;color:var(--abu)}
+.kpi .utama{background:var(--u);color:#fff}.kpi .utama span{color:#e7dcff}
+@media(max-width:720px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.judul{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.judul h2{flex:1}
+#cari{height:44px;border:3px solid var(--tinta);border-radius:12px;padding:0 12px;width:min(260px,100%);font-size:16px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;padding:0;border-bottom:3px solid var(--tinta);white-space:nowrap}th button{all:unset;cursor:pointer;display:block;padding:8px 8px;font-weight:900}
+th button:focus-visible{outline:3px solid var(--k)}th[aria-sort] button::after{content:" ▾"}th[aria-sort=ascending] button::after{content:" ▴"}
+td{padding:9px 8px;border-bottom:2px solid var(--lilac);white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover,tbody tr:focus-visible{background:var(--lilac)}
+td.n{font-weight:900}.mini{display:flex;align-items:center;gap:8px}.mini .t{width:60px;height:10px;border-radius:5px;background:var(--lilac);overflow:hidden}.mini .t i{display:block;height:100%;background:var(--u)}.mini .t i.r{background:var(--m)}.mini .t i.y{background:var(--k)}
+.naik{color:var(--h);font-weight:900}.turun{color:var(--m);font-weight:900}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:900;background:#ffe0e6;color:#a3173a;margin-right:4px}.tag.y{background:#fff1c2;color:#7a5600}
+</style>
+ <style>
+#tab{margin-bottom:16px}.catat{background:var(--lilac);border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:12px;max-width:80ch}.catat:empty{display:none}
+.saring{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.saring select{height:44px;border:3px solid var(--tinta);border-radius:12px;padding:0 10px;background:#fff;font-weight:800}
+td.pjg{white-space:normal;min-width:240px;max-width:460px}.st{font-weight:900}.st.off{color:var(--m)}
+.jml{font-size:14px;font-weight:800;color:var(--abu);margin:8px 0 0}
+</style>
+<section id="isi" hidden>
+ <div class="pil" id="tab" aria-label="Pilih data"></div>
+ <p class="catat" id="catat"></p>
+ <div class="kartu"><div class="judul"><h2 id="jTab">Soal</h2><div class="saring" id="saring"></div><input id="cari" type="search" placeholder="Cari" aria-label="Cari"><button class="btn k" id="tambah">Tambah</button></div>
+  <div class="scroll"><table id="tabel"></table></div><p class="jml" id="jml"></p></div>
+</section>
+</main>
+<style>
+#laci{position:fixed;inset:0;background:rgba(42,20,88,.55);display:flex;justify-content:flex-end;z-index:5}#laci[hidden]{display:none}
+#laci .panel{background:#fff;width:min(560px,100%);height:100%;overflow:auto;padding:20px 22px 40px;border-left:5px solid var(--tinta)}
+#laci .ats{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}#laci .ats div{flex:1}#laci h2{font-size:26px}
+#laci h3{font-size:18px;margin:20px 0 6px;color:var(--u)}.bintang{color:#d99a00;letter-spacing:1px}
+</style>
+<style>
+form{display:grid;gap:13px}form label{margin:0 0 4px}.f input[type=text],.f input:not([type]),.f select,.f textarea{width:100%;min-height:46px;border:3px solid var(--tinta);border-radius:12px;padding:8px 12px;font:700 16px Nunito,sans-serif;background:#fff}
+.f textarea{min-height:84px;resize:vertical}.f input[readonly]{background:var(--lilac)}.f small{display:block;color:var(--abu);font-size:13px;margin-top:3px}
+.f .cek{display:flex;gap:10px;align-items:center;font-weight:900}.f .cek input{width:24px;height:24px;accent-color:var(--u)}
+.empat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.aksi{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.pin{background:var(--u);color:#fff;border-radius:18px;padding:18px;text-align:center;margin:14px 0}.pin b{display:block;font:400 44px/1.1 "Titan One",sans-serif;letter-spacing:.15em;color:var(--k);user-select:all}
+.tanya{background:#fff1c2;border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;gap:10px}
+</style>
+<div id="laci" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lJudul" id="laciIsi"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s),aman=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rb=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),dua=n=>String(n).padStart(2,'0');
+const keJam=m=>m==null||m===''?'':dua(Math.floor(m/60))+'.'+dua(m%60),dariJam=t=>{const m=/^(\d{1,2})[.:](\d{2})$/.exec(String(t).trim());return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null};
+const idAksi=()=>crypto.randomUUID?crypto.randomUUID():'A'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+let TOKEN=null,DATA={},TAB='soal',SARING={},NAMA='';
+try{TOKEN=localStorage.getItem('rmt-admin')}catch{}
+const simpanToken=t=>{TOKEN=t;try{t?localStorage.setItem('rmt-admin',t):localStorage.removeItem('rmt-admin')}catch{}};
+/** Memanggil server: lewat google.script.run di halaman /exec, atau lewat alamat di config.js di website RUBEFA. */
+async function API(fn,...a){const g=window.google&&google.script&&google.script.run;
+ if(g)return new Promise((ok,no)=>g.withSuccessHandler(h=>h&&h.ok?ok(h.data):no(h&&h.kode?h:{kode:'GALAT',pesan:'Jawaban server tidak dikenali. Coba lagi.'}))
+  .withFailureHandler(()=>no({kode:'JARINGAN',pesan:'Koneksi terputus. Periksa internet, lalu coba lagi.'}))[fn](...a));
+ const url=window.RMT_API;if(!url||/ISI_DI_SINI/.test(url))throw{kode:'LUAR',pesan:'Alamat server belum diisi di config.js.'};
+ let h;try{const r=await fetch(url,{method:'POST',body:JSON.stringify({fn,a})});h=await r.json()}
+ catch(e){throw{kode:'JARINGAN',pesan:'Koneksi terputus. Periksa internet, lalu coba lagi.'}}
+ if(h&&h.ok)return h.data;throw h&&h.kode?h:{kode:'GALAT',pesan:'Jawaban server tidak dikenali. Coba lagi.'}}
+
+// ---------- daftar isian tiap data ----------
+const MATERI=[['konversi','Konversi waktu'],['kpk','KPK dan kelipatan'],['jarak','Jarak dan kecepatan'],['uang','Uang'],['jadwal','Jadwal perjalanan']];
+const JENIS=[['konversi','Konversi waktu'],['selisih','Selisih waktu'],['jamtiba','Jam tiba (jarum jam)'],['uang','Uang'],['loket','Loket tiket (kembalian)'],['jadwal','Papan jadwal'],['kpk','KPK'],['sinkron','Garis waktu KPK'],['jarak','Jarak'],['laju','Atur kecepatan'],['rute','Pilih rute'],['anggaran','Anggaran perjalanan'],['skala','Skala peta'],['koordinat','Koordinat'],['data','Statistika dan peluang']];
+const KELAS=[1,2,3,4,5,6,7,8,9].map(k=>[k,'Kelas '+k]),PERAN=[['siswa','Siswa'],['guru','Guru'],['admin','Admin']];
+const KEND=[['angkot','Angkot'],['bus','Bus'],['motor','Motor'],['jip','Jip'],['kereta','Kereta'],['pesawat','Pesawat'],['kapal','Kapal']];
+const nm=(l,v)=>(l.find(x=>x[0]==v)||[0,v])[1],status=v=>v===true?'<span class="st">Aktif</span>':'<span class="st off">Nonaktif</span>';
+const pendek=v=>{v=String(v);return aman(v.length>110?v.slice(0,108)+'…':v)};
+const CERITA='Data perjalanan ini disimpan sebagai acuan cerita. Papan permainan belum membacanya: soal jadwal, rute, dan harga di permainan masih dibuat otomatis.';
+const TAB_={
+ soal:{t:'MASTER_QUESTION',n:'Soal',pk:'question_id',baru:1,cari:['question_id','pertanyaan'],
+  kol:[['question_id','ID'],['kelas','Kelas'],['materi','Materi',v=>nm(MATERI,v)],['pertanyaan','Pertanyaan',pendek,'pjg'],['kunci','Kunci',(v,d)=>d.tipe=='jam'?keJam(v):rb(v)+' '+aman(d.satuan)],['aktif','Status',status]],
+  saring:[['materi','Semua materi',MATERI],['kelas','Semua kelas',KELAS],['aktif','Semua status',[[true,'Aktif'],[false,'Nonaktif']]]],
+  awal:{materi:'konversi',tipe:'angka',kelas:4,kesulitan:2,batas_detik:90,aktif:true,acara:'Tantangan perjalanan'},
+  isi:[['question_id','ID soal','kode',{baru:'Kosongkan agar dibuat otomatis'}],['materi','Materi','pilih',MATERI],['tipe','Cara menjawab','pilih',[['angka','Ketik angka'],['jam','Putar jarum jam (khusus jadwal)']]],['kelas','Kelas','pilih',KELAS,{k:'Siswa kelas lain bisa mendapat soal ini sesuai tingkat kesulitan yang mereka pilih.'}],['kesulitan','Kesulitan','pilih',[[1,'1 · kelas 1–2'],[2,'2 · kelas 3–4'],[3,'3 · kelas 5–6'],[4,'4 · SMP']]],['acara','Judul kejadian','teks',{ph:'Contoh: Bus rusak'}],['pertanyaan','Pertanyaan','area'],['mulai','Posisi jarum awal','jam',{jika:d=>d.tipe=='jam',k:'Ditulis seperti 07.30, kelipatan 5 menit.'}],['kunci','Kunci jawaban',d=>d.tipe=='jam'?'jam':'angka',{k:'Bilangan bulat tanpa titik, misalnya 7200.'}],['satuan','Satuan jawaban','teks',{jika:d=>d.tipe!='jam',ph:'menit, km, rupiah'}],['petunjuk','Petunjuk','area',{k:'Muncul saat siswa menekan Petunjuk atau menjawab salah.'}],['pembahasan','Pembahasan','area',{k:'Muncul setelah menjawab.'}],['batas_detik','Batas waktu (detik)','angka'],['aktif','Dipakai dalam permainan','ya']],
+  catat:'Soal di sini dipakai di palang konversi waktu, KPK, jarak, uang, dan jadwal. Seberapa sering soal ini dipakai diatur oleh BANK_PERSEN di Pengaturan; sisanya dibuat otomatis.'},
+ akun:{t:'MASTER_PLAYER',n:'Akun',pk:'player_id',baru:'akun',cari:['nama','player_id'],
+  kol:[['nama','Nama'],['peran','Peran',v=>nm(PERAN,v)],['kelas','Kelas',(v,d)=>d.peran=='guru'?(d.kelas_ajar?'Mengajar '+aman(d.kelas_ajar):'Semua kelas'):d.peran=='siswa'?v:'–'],['xp','XP',v=>rb(+v||0)],['aktif','Status',status]],
+  saring:[['peran','Semua peran',PERAN],['kelas','Semua kelas',KELAS],['aktif','Semua status',[[true,'Aktif'],[false,'Nonaktif']]]],
+  awal:{peran:'siswa',kelas:1,aktif:true},
+  isi:[['player_id','ID','tetap',{jika:d=>d.player_id}],['nama','Nama','teks',{k:'Dipakai untuk masuk. Tidak boleh sama dengan akun lain.'}],['peran','Peran','pilih',PERAN],['kelas','Kelas','pilih',KELAS,{jika:d=>d.peran=='siswa'}],['kelas_ajar','Kelas yang diajar','teks',{jika:d=>d.peran=='guru',ph:'4,5,6',k:'Kosongkan agar guru bisa melihat semua kelas.'}],['aktif','Akun aktif','ya',{jika:d=>d.player_id,k:'Akun nonaktif tidak bisa masuk. Progresnya tetap tersimpan.'}]],
+  catat:'Siswa mendapat PIN 4 angka, guru dan admin 6 angka. PIN hanya terlihat sekali saat dibuat. Siswa yang lupa PIN cukup dibuatkan PIN baru; progresnya tidak hilang.'},
+ misi:{t:'MASTER_MISSION',n:'Misi',pk:'mission_id',cari:['mission_id','judul'],
+  kol:[['mission_id','ID'],['judul','Judul'],['palang','Palang',v=>(v||[]).map(j=>nm(JENIS,j)).join(', '),'pjg'],['minigame','Gerbang',v=>nm(JENIS,v)],['xp','XP'],['aktif','Status',status]],
+  isi:[['mission_id','ID','tetap'],['judul','Judul','teks'],['tujuan','Tujuan','area'],['palang','Palang di jalan, berurutan','palang',{k:'Isi 1 sampai 4. Semakin banyak palang, semakin panjang misinya.'}],['minigame','Tantangan di gerbang','pilih',JENIS],['xp','XP saat pertama selesai','angka'],['aktif','Bisa dimainkan','ya',{k:'Misi nonaktif tetap terlihat di peta, tetapi tidak bisa dimulai.'}]],
+  catat:'Nama kota di papan permainan tetap seperti semula. Judul dan tujuan tampil di dashboard guru.'},
+ atur:{t:'MASTER_CONFIG',n:'Pengaturan',pk:'kunci',cari:['kunci','keterangan'],
+  kol:[['kunci','Kunci'],['nilai','Nilai'],['keterangan','Keterangan',aman,'pjg']],
+  isi:[['kunci','Kunci','tetap'],['keterangan','Keterangan','tetap'],['nilai','Nilai',d=>d.tipe=='angka'?'angka':'pilih',[['YA','YA'],['TIDAK','TIDAK']]]],
+  catat:'Hadiah XP, nyawa, dan koin berlaku untuk permainan yang dimulai setelah disimpan.'},
+ kend:{t:'MASTER_TRANSPORT',n:'Kendaraan',pk:'transport_id',baru:1,cari:['transport_id','nama'],
+  kol:[['transport_id','ID'],['nama','Nama'],['jenis','Jenis',v=>nm(KEND,v)],['kecepatan_kmj','Km/jam'],['harga','Harga',v=>'Rp'+rb(v)],['aktif','Status',status]],awal:{jenis:'bus',aktif:true},
+  isi:[['transport_id','ID','kode',{ph:'TRN-10'}],['nama','Nama','teks'],['jenis','Jenis','pilih',KEND],['kecepatan_kmj','Kecepatan (km/jam)','angka'],['harga','Harga tiket (rupiah)','angka'],['kapasitas','Kapasitas (orang)','angka'],['gambar_id','ID gambar di Google Drive','teks',{k:'Boleh dikosongkan.'}],['aktif','Aktif','ya']],catat:CERITA},
+ jadwal:{t:'MASTER_SCHEDULE',n:'Jadwal',pk:'schedule_id',baru:1,cari:['schedule_id','route_id','transport_id'],
+  kol:[['schedule_id','ID'],['route_id','Rute'],['transport_id','Kendaraan'],['berangkat','Berangkat'],['durasi_menit','Lama (menit)'],['interval_menit','Tiap (menit)'],['aktif','Status',status]],awal:{aktif:true},
+  isi:[['schedule_id','ID','kode',{ph:'SCH-010'}],['route_id','Rute','pilihData',['rute','route_id',d=>d.route_id+' · '+d.asal_id+' ke '+d.tujuan_id]],['transport_id','Kendaraan','pilihData',['kend','transport_id',d=>d.transport_id+' · '+d.nama]],['berangkat','Berangkat pertama','jamTeks',{ph:'07.30'}],['durasi_menit','Lama perjalanan (menit)','angka'],['interval_menit','Berangkat lagi setiap (menit)','angka'],['aktif','Aktif','ya']],catat:CERITA},
+ rute:{t:'MASTER_ROUTE',n:'Rute',pk:'route_id',baru:1,cari:['route_id','asal_id','tujuan_id'],
+  kol:[['route_id','ID'],['asal_id','Asal'],['tujuan_id','Tujuan'],['jarak_km','Jarak (km)'],['aktif','Status',status]],awal:{aktif:true},
+  isi:[['route_id','ID','kode',{ph:'RTE-010'}],['asal_id','Asal','pilihData',['dest','destination_id',d=>d.destination_id+' · '+d.nama_kota]],['tujuan_id','Tujuan','pilihData',['dest','destination_id',d=>d.destination_id+' · '+d.nama_kota]],['jarak_km','Jarak (km)','angka'],['aktif','Aktif','ya']],catat:CERITA},
+ dest:{t:'MASTER_DESTINATION',n:'Destinasi',pk:'destination_id',baru:1,cari:['destination_id','nama_kota'],
+  kol:[['destination_id','ID'],['dunia','Dunia'],['urutan','Urutan'],['nama_kota','Kota'],['tema','Tema'],['aktif','Status',status]],awal:{dunia:1,urutan:1,aktif:true},
+  isi:[['destination_id','ID','kode',{ph:'DST-08-01'}],['nama_kota','Nama kota','teks'],['dunia','Dunia','pilih',[1,2,3,4,5,6,7].map(k=>[k,'Dunia '+k])],['urutan','Urutan','angka'],['tema','Tema','teks'],['aktif','Aktif','ya']],catat:CERITA},
+ peringkat:{n:'Peringkat'}
+};
+const URUTAN=['soal','akun','misi','atur','kend','jadwal','rute','dest','peringkat'];
+
+// ---------- masuk ----------
+function tampilMasuk(p){$('#isi').hidden=true;$('#masuk').hidden=false;$('#akun').innerHTML='';$('#mPesan').textContent=p||'';$('#mNama').focus()}
+async function masuk(){const n=$('#mNama').value.trim(),p=$('#mPin').value.trim(),b=$('#mMasuk');if(!n||!/^\d{4,6}$/.test(p))return $('#mPesan').textContent='Isi nama dan PIN.';
+ b.disabled=true;b.textContent='Memeriksa…';$('#mPesan').textContent='';
+ try{const d=await API('loginPlayer',n,p);if(d.profil.peran!='admin'){API('logoutPlayer',d.token);throw{pesan:'Akun ini bukan admin.'}}simpanToken(d.token);NAMA=d.profil.nama;$('#mPin').value='';mulai()}
+ catch(x){$('#mPesan').textContent=x.pesan;$('#mPin').value=''}finally{b.disabled=false;b.textContent='Masuk'}}
+$('#mMasuk').onclick=masuk;$('#mNama').onkeydown=$('#mPin').onkeydown=e=>{if(e.key=='Enter')masuk()};$('#mPin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
+const gagal=x=>{if(x.kode=='SESI'||x.kode=='AKSES'){simpanToken(null);tutup();tampilMasuk(x.pesan);return true}return false};
+
+async function mulai(){$('#masuk').hidden=true;$('#isi').hidden=false;
+ if(!NAMA)try{NAMA=(await API('getProfile',TOKEN)).nama}catch(x){if(gagal(x))return}
+ $('#akun').innerHTML=`<span>${aman(NAMA)}</span><button class="btn p" id="keluar">Keluar</button>`;$('#keluar').onclick=()=>{API('logoutPlayer',TOKEN).catch(()=>{});simpanToken(null);NAMA='';DATA={};tampilMasuk()};
+ const t=$('#tab');t.innerHTML=URUTAN.map(k=>`<button data-k="${k}" aria-pressed="${k==TAB}">${TAB_[k].n}</button>`).join('');
+ t.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));TAB=b.dataset.k;SARING={};$('#cari').value='';buka()};buka()}
+
+let nBuka=0;
+async function ambil(k,paksa){const T=TAB_[k];if(DATA[k]&&!paksa)return DATA[k];return DATA[k]=await API(k=='peringkat'?'getLeaderboard':'adminList',TOKEN,...(k=='peringkat'?[]:[T.t]))}
+async function buka(){const k=TAB,T=TAB_[k],n=++nBuka;$('#jTab').textContent=T.n;$('#catat').textContent=T.catat||'';$('#tambah').hidden=!T.baru;$('#cari').hidden=k=='peringkat';
+ $('#saring').innerHTML=(T.saring||[]).map(([f,s,o])=>`<select data-f="${f}" aria-label="${s}"><option value="">${s}</option>${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`).join('');
+ $('#tabel').innerHTML='<tbody><tr><td class="kosong">Memuat…</td></tr></tbody>';$('#jml').textContent='';
+ try{await ambil(k,k=='peringkat');if(n==nBuka)tabel()}catch(x){if(!gagal(x)&&n==nBuka)$('#tabel').innerHTML=`<tbody><tr><td class="kosong">${aman(x.pesan)}</td></tr></tbody>`}}
+$('#saring').onchange=e=>{SARING[e.target.dataset.f]=e.target.value;tabel()};$('#cari').oninput=()=>tabel();
+
+function tabel(){const k=TAB,T=TAB_[k],D=DATA[k]||[];
+ if(k=='peringkat'){$('#tabel').innerHTML=D.length?`<thead><tr><th style="padding:8px">#</th><th style="padding:8px">Nama</th><th style="padding:8px">Kelas</th><th style="padding:8px">Bintang</th><th style="padding:8px">Skor</th></tr></thead><tbody>${D.map(x=>`<tr><td>${x.peringkat}</td><td class="n">${aman(x.nama)}</td><td>${aman(x.kelas)}</td><td>${aman(x.bintang)}</td><td>${rb(+x.skor)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="kosong">Belum ada siswa yang menyelesaikan misi.</td></tr></tbody>';$('#jml').textContent='Top 15 siswa aktif, diperbarui paling lambat 5 menit.';return}
+ const q=$('#cari').value.trim().toLowerCase(),rows=D.filter(d=>Object.entries(SARING).every(([f,v])=>v===''||String(d[f])===v)&&(!q||T.cari.some(c=>String(d[c]).toLowerCase().includes(q))));
+ $('#tabel').innerHTML=`<thead><tr>${T.kol.map(c=>`<th style="padding:8px">${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(d=>`<tr tabindex="0" data-id="${aman(d[T.pk])}">${T.kol.map(([c,,f,cls],i)=>`<td class="${cls||''} ${i?'':'n'}">${f?f(d[c],d):aman(d[c])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ if(!rows.length)$('#tabel').insertAdjacentHTML('beforeend',`<tbody><tr><td colspan="${T.kol.length}" class="kosong">Tidak ada data yang cocok.</td></tr></tbody>`);
+ $('#jml').textContent=`${rows.length} dari ${D.length} baris`}
+$('#tabel').onclick=e=>{const r=e.target.closest('tr[data-id]');if(r)ubah(r.dataset.id)};$('#tabel').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.id)ubah(e.target.dataset.id)};
+$('#tambah').onclick=()=>ubah(null);
+
+// ---------- formulir ----------
+let F=null,asal=null;
+function ubah(id){const T=TAB_[TAB],d=id?DATA[TAB].find(x=>String(x[T.pk])===id):{...(T.awal||{})};if(!d)return;
+ asal=document.activeElement;F={tab:TAB,id,d:{...d},aksi:null};$('#laci').hidden=false;form();}
+const opt=f=>(Array.isArray(f[3])?f[4]:f[3])||{};
+const tipeOf=(f,d)=>typeof f[2]=='function'?f[2](d):f[2];
+function form(pesan,pin){const T=TAB_[F.tab],d=F.d,baru=!F.id;
+ const isian=T.isi.filter(f=>!opt(f).jika||opt(f).jika(d)).map(f=>{const [k,l]=f,o=opt(f),tp=tipeOf(f,d),v=d[k]==null?'':d[k],ph=o.ph?` placeholder="${aman(o.ph)}"`:'',kc=(o.k||(baru&&o.baru))?`<small>${aman(baru&&o.baru||o.k)}</small>`:'';
+  let inp;
+  if(tp=='tetap'||(tp=='kode'&&!baru))inp=`<input id="f_${k}" value="${aman(v)}" readonly>`;
+  else if(tp=='kode'||tp=='teks')inp=`<input id="f_${k}" value="${aman(v)}" maxlength="${tp=='kode'?30:60}"${ph}>`;
+  else if(tp=='area')inp=`<textarea id="f_${k}" maxlength="400"${ph}>${aman(v)}</textarea>`;
+  else if(tp=='angka')inp=`<input id="f_${k}" value="${aman(v)}" inputmode="decimal"${ph}>`;
+  else if(tp=='jam')inp=`<input id="f_${k}" value="${aman(typeof v=='number'?keJam(v):v)}" inputmode="decimal" placeholder="07.30">`;
+  else if(tp=='jamTeks')inp=`<input id="f_${k}" value="${aman(v)}" inputmode="decimal"${ph}>`;
+  else if(tp=='ya')return `<label class="cek"><input type="checkbox" id="f_${k}" ${v===true?'checked':''}>${l}</label>${kc}`;
+  else if(tp=='pilih'||tp=='pilihData'){const op=tp=='pilih'?f[3]:(DATA[f[3][0]]||[]).map(x=>[x[f[3][1]],f[3][2](x)]);if(tp=='pilihData'&&!DATA[f[3][0]])ambil(f[3][0]).then(()=>F&&form()).catch(()=>{});
+   inp=`<select id="f_${k}">${!op.some(x=>String(x[0])===String(v))?'<option value="">Pilih…</option>':''}${op.map(([a,b])=>`<option value="${aman(a)}" ${String(a)===String(v)?'selected':''}>${aman(b)}</option>`).join('')}</select>`}
+  else if(tp=='palang'){const p=v||[];inp=`<div class="empat">${[0,1,2,3].map(i=>`<select id="f_palang_${i}" aria-label="Palang ${i+1}"><option value="">${i?'Tidak ada':'Pilih…'}</option>${JENIS.map(([a,b])=>`<option value="${a}" ${p[i]===a?'selected':''}>${i+1}. ${b}</option>`).join('')}</select>`).join('')}</div>`}
+  return `<div class="f"><label for="f_${k}">${l}</label>${inp}${kc}</div>`}).join('');
+ const akun=F.tab=='akun'&&!baru;
+ $('#laciIsi').innerHTML=`<div class="ats"><div><h2 id="lJudul">${baru?(F.tab=='akun'?'Akun baru':'Tambah '+T.n.toLowerCase()):aman(F.id)}</h2><p>${T.n}</p></div><button class="btn p" id="tutup">Tutup</button></div>
+  ${pin?`<div class="pin" role="status">PIN ${aman(pin.nama)}<b>${aman(pin.pin)}</b>Catat dan berikan sekarang. PIN ini tidak bisa dilihat lagi.</div>`:''}
+  <form id="frm" novalidate>${isian}<p class="pesan" id="fPesan" role="alert">${pesan?aman(pesan):''}</p>
+  <div class="aksi"><button class="btn" id="simpan" type="submit">${baru&&F.tab=='akun'?'Buat akun':'Simpan'}</button>${akun?'<button class="btn k" type="button" id="resetPin">Buat PIN baru</button>':''}</div><div id="tanya"></div></form>`;
+ $('#tutup').onclick=tutup;$('#frm').onsubmit=e=>{e.preventDefault();simpan()};
+ for(const k of['tipe','peran'])$('#f_'+k)&&($('#f_'+k).onchange=()=>{baca();form()});
+ if(akun)$('#resetPin').onclick=()=>{$('#tanya').innerHTML=`<div class="tanya"><b>Buat PIN baru untuk ${aman(F.d.nama)}?</b><span>PIN lama langsung tidak berlaku. Progres tidak berubah.</span><div class="aksi"><button class="btn k" type="button" id="yaReset">Ya, buat PIN baru</button><button class="btn p" type="button" id="batal">Batal</button></div></div>`;$('#batal').onclick=()=>$('#tanya').innerHTML='';$('#yaReset').onclick=resetPin};
+ (pin?$('#tutup'):$('#laciIsi').querySelector('input:not([readonly]),select,textarea'))?.focus()}
+function baca(){const T=TAB_[F.tab],d=F.d;let salah=null;
+ for(const f of T.isi){const k=f[0],tp=tipeOf(f,d),el=$('#f_'+k);if(tp=='palang'){d.palang=[0,1,2,3].map(i=>$('#f_palang_'+i).value).filter(Boolean);continue}if(!el||el.readOnly)continue;
+  if(tp=='ya')d[k]=el.checked;else if(tp=='jam'){const m=dariJam(el.value);if(el.value.trim()&&m==null)salah=f[1]+' ditulis seperti 07.30.';d[k]=m}else if(tp=='angka'){const t=el.value.trim().replace(/\./g,'').replace(',','.');d[k]=t===''?'':+t}else if(tp=='pilih'&&/^\d+$/.test(el.value)&&typeof (f[3][0]||[])[0]=='number')d[k]=+el.value;else d[k]=el.value}
+ return salah}
+async function simpan(){const s=baca();if(s)return $('#fPesan').textContent=s;const b=$('#simpan'),js=JSON.stringify(F.d);if(b.disabled)return;
+ if(!F.aksi||F.js!==js){F.aksi=idAksi();F.js=js}b.disabled=true;b.textContent='Menyimpan…';$('#fPesan').textContent='';const T=TAB_[F.tab],baru=!F.id;
+ try{let r,pin=null;if(F.tab=='akun'&&baru){const h=await API('adminCreateAccount',TOKEN,F.d,F.aksi);r=h.baris;pin={pin:h.pin,nama:r.nama}}else r=await API('adminSave',TOKEN,T.t,F.id||'',F.d,F.aksi);
+  const D=DATA[F.tab],i=D.findIndex(x=>x[T.pk]===r[T.pk]);if(i>=0)D[i]=r;else D.push(r);if(F.tab=='rute'||F.tab=='kend'||F.tab=='dest')delete DATA.jadwal,delete DATA.rute;
+  F={tab:F.tab,id:r[T.pk],d:{...r},aksi:null};tabel();form(null,pin);if(!pin){$('#fPesan').textContent='';$('#fPesan').insertAdjacentHTML('afterend','<p class="kecil" role="status" style="color:var(--h);font-weight:900">Tersimpan.</p>')}}
+ catch(x){if(gagal(x))return;if(x.kode!='JARINGAN')F.aksi=null;const e=$('#fPesan');if(e)e.textContent=x.pesan;if(b.isConnected){b.disabled=false;b.textContent=x.kode=='JARINGAN'?'Simpan lagi':'Simpan'}}}
+async function resetPin(){const b=$('#yaReset');b.disabled=true;b.textContent='Membuat…';F.aksi=F.aksiPin||(F.aksiPin=idAksi());
+ try{const h=await API('adminResetPin',TOKEN,F.id,F.aksiPin);F.aksiPin=null;form(null,h)}catch(x){if(gagal(x))return;b.disabled=false;b.textContent='Coba lagi';$('#fPesan').textContent=x.pesan}}
+function tutup(){$('#laci').hidden=true;F=null;asal&&asal.focus&&asal.focus()}
+$('#laci').onclick=e=>{if(e.target.id=='laci')tutup()};document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#laci').hidden)tutup()});
+if(TOKEN)mulai();else tampilMasuk();
+}
+</script>
+</body>
+</html>

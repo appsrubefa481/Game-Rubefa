@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="/math-travel/config.js"></script>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Guru RUBEFA Math Travel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Titan+One&display=swap">
+<style>
+:root{--u:#6d35de;--u2:#4b1fae;--tinta:#2a1458;--k:#ffc928;--h:#2f9e5c;--m:#e2385a;--lilac:#f1eaff;--garis:#e3d8fb;--abu:#6b5d8f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f7f4ff;color:var(--tinta);font:600 16px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:21px}p{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--k);outline-offset:2px}
+.in{max-width:1180px;margin:auto;padding:0 18px}
+.btn{border:3px solid var(--tinta);border-radius:13px;min-height:44px;padding:6px 16px;background:var(--u);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--tinta)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}.btn.p{background:#fff;color:var(--tinta)}.btn.k{background:var(--k);color:var(--tinta)}.btn:disabled{opacity:.6}
+.kartu{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 rgba(42,20,88,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--u);color:#fff;padding:18px 0 22px;border-bottom:5px solid var(--tinta)}
+header .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header .t{flex:1}
+header small{display:block;font-weight:900;color:var(--k);letter-spacing:.02em}header h1{font-size:clamp(28px,4.4vw,42px);color:#fff}
+#akun{display:flex;gap:10px;align-items:center;font-weight:800}#akun:empty{display:none}
+</style>
+<header><div class="in"><div class="t"><small>RUBEFA Math Travel · Rumah Belajar Fatihah</small><h1>Dashboard guru</h1></div><div id="akun"></div></div></header>
+
+<style>
+main{padding:22px 0 50px}
+#masuk{max-width:440px;margin:30px auto;display:grid;gap:12px}
+#masuk input{width:100%;height:50px;border:3px solid var(--tinta);border-radius:13px;padding:0 14px;font-size:18px;font-weight:800;background:var(--lilac)}
+#mPin{letter-spacing:.4em}label{font-weight:900;display:block;margin-bottom:4px}
+.pesan{color:var(--m);font-weight:900}.pesan:empty{display:none}.kecil{font-size:14px;color:var(--abu)}
+</style>
+<main class="in">
+<section class="kartu" id="masuk" hidden>
+ <h2>Masuk sebagai guru</h2>
+ <div><label for="mNama">Nama</label><input id="mNama" maxlength="40" autocomplete="username"></div>
+ <div><label for="mPin">PIN</label><input id="mPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 angka"></div>
+ <p class="pesan" id="mPesan" role="alert"></p>
+ <button class="btn" id="mMasuk">Masuk</button>
+ <p class="kecil">Akun guru dibuat lewat sheet DAFTAR_AKUN dengan peran guru.</p>
+</section>
+
+<style>
+.alat{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.pil{display:flex;gap:7px;flex-wrap:wrap}.pil button{min-height:42px;min-width:44px;border:3px solid var(--tinta);border-radius:12px;background:#fff;font-weight:900;padding:4px 13px;cursor:pointer}
+.pil button[aria-pressed=true]{background:var(--k)}.alat .sp{flex:1}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi div{background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:12px 16px}
+.kpi b{display:block;font:400 clamp(28px,4vw,40px)/1.1 "Titan One",sans-serif}.kpi span{font-size:14px;font-weight:800;color:var(--abu)}
+.kpi .utama{background:var(--u);color:#fff}.kpi .utama span{color:#e7dcff}
+@media(max-width:720px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="isi" hidden>
+ <div class="alat"><div class="pil" id="kelas" aria-label="Pilih kelas"></div><span class="sp"></span><span class="kecil" id="dibuat"></span><button class="btn p" id="muat">Muat ulang</button></div>
+ <div class="kpi" id="kpi"></div>
+
+<style>
+.dua{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-bottom:16px}
+@media(max-width:860px){.dua{grid-template-columns:1fr}}@media(max-width:520px){#grafik{gap:4px}#grafik small{font-size:11px}#grafik b{font-size:12px}}
+.dua h2{margin-bottom:4px}.dua .kecil{margin-bottom:14px}
+#grafik{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:220px}
+#grafik .k{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+#grafik .b{width:100%;max-width:54px;border-radius:9px 9px 3px 3px;background:var(--u);border:2px solid var(--tinta)}
+#grafik .b.r{background:var(--m)}#grafik .b.y{background:var(--k)}#grafik .b.n{background:var(--garis);border-style:dashed}
+#grafik b{font-size:14px;font-weight:900}#grafik small{font-size:13px;font-weight:800;color:var(--abu);text-align:center;line-height:1.2}
+.bar{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:2px solid var(--lilac)}
+.bar .t{height:16px;border-radius:8px;background:var(--lilac);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:8px;background:var(--u)}
+.bar .t i.r{background:var(--m)}.bar .t i.y{background:var(--k)}.bar span{font-size:14px;font-weight:800;white-space:nowrap}
+.kosong{padding:24px 0;text-align:center;color:var(--abu);font-weight:800}
+</style>
+ <div class="dua">
+  <div class="kartu"><h2 id="gJudul">Ketepatan per minggu</h2><p class="kecil">Persentase jawaban benar. Angka kecil = jawaban dikirim.</p><div id="grafik"></div></div>
+  <div class="kartu"><h2>Materi paling sering salah</h2><p class="kecil">Diurutkan dari ketepatan terendah.</p><div id="materi"></div></div>
+ </div>
+
+<style>
+.judul{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.judul h2{flex:1}
+#cari{height:44px;border:3px solid var(--tinta);border-radius:12px;padding:0 12px;width:min(260px,100%);font-size:16px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;padding:0;border-bottom:3px solid var(--tinta);white-space:nowrap}th button{all:unset;cursor:pointer;display:block;padding:8px 8px;font-weight:900}
+th button:focus-visible{outline:3px solid var(--k)}th[aria-sort] button::after{content:" ▾"}th[aria-sort=ascending] button::after{content:" ▴"}
+td{padding:9px 8px;border-bottom:2px solid var(--lilac);white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover,tbody tr:focus-visible{background:var(--lilac)}
+td.n{font-weight:900}.mini{display:flex;align-items:center;gap:8px}.mini .t{width:60px;height:10px;border-radius:5px;background:var(--lilac);overflow:hidden}.mini .t i{display:block;height:100%;background:var(--u)}.mini .t i.r{background:var(--m)}.mini .t i.y{background:var(--k)}
+.naik{color:var(--h);font-weight:900}.turun{color:var(--m);font-weight:900}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:900;background:#ffe0e6;color:#a3173a;margin-right:4px}.tag.y{background:#fff1c2;color:#7a5600}
+</style>
+ <div class="kartu"><div class="judul"><h2>Siswa</h2><input id="cari" type="search" placeholder="Cari nama" aria-label="Cari nama siswa"></div>
+  <div class="scroll"><table id="tabel"></table></div>
+  <p class="kecil" style="margin-top:10px">Klik nama untuk rincian. Waktu main adalah perkiraan dari jeda antarjawaban. Perubahan membandingkan 2 minggu terakhir dengan 4 minggu sebelumnya, jika masing-masing ada minimal 5 jawaban.</p></div>
+</section>
+</main>
+
+<style>
+#laci{position:fixed;inset:0;background:rgba(42,20,88,.55);display:flex;justify-content:flex-end;z-index:5}#laci[hidden]{display:none}
+#laci .panel{background:#fff;width:min(560px,100%);height:100%;overflow:auto;padding:20px 22px 40px;border-left:5px solid var(--tinta)}
+#laci .ats{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}#laci .ats div{flex:1}#laci h2{font-size:26px}
+#laci h3{font-size:18px;margin:20px 0 6px;color:var(--u)}.bintang{color:#d99a00;letter-spacing:1px}
+</style>
+<div id="laci" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lNama" id="laciIsi"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),aman=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TOPIK={konversi:'Konversi waktu',uang:'Uang',persen:'Persentase dan diskon',aljabar:'Aljabar',kpk:'KPK dan kelipatan',jarak:'Jarak dan kecepatan',jadwal:'Jadwal dan durasi',peta:'Peta, skala, koordinat',data:'Statistika dan peluang',anggaran:'Anggaran'};
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],tgl=s=>+s.slice(8,10)+' '+BLN[+s.slice(5,7)-1];
+const rb=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),warna=p=>p==null?'':p<60?'r':p<75?'y':'';
+let TOKEN=null,R=null,KELAS=null,URUT={k:'nama',a:1},nMuat=0;
+try{TOKEN=localStorage.getItem('rmt-guru')}catch{}
+const simpanToken=t=>{TOKEN=t;try{t?localStorage.setItem('rmt-guru',t):localStorage.removeItem('rmt-guru')}catch{}};
+
+/** Memanggil server: lewat google.script.run di halaman /exec, atau lewat alamat di config.js di website RUBEFA. */
+async function API(fn,...a){const g=window.google&&google.script&&google.script.run;
+ if(g)return new Promise((ok,no)=>g.withSuccessHandler(h=>h&&h.ok?ok(h.data):no(h&&h.kode?h:{kode:'GALAT',pesan:'Jawaban server tidak dikenali. Coba lagi.'}))
+  .withFailureHandler(()=>no({kode:'JARINGAN',pesan:'Koneksi terputus. Periksa internet, lalu coba lagi.'}))[fn](...a));
+ const url=window.RMT_API;if(!url||/ISI_DI_SINI/.test(url))throw{kode:'LUAR',pesan:'Alamat server belum diisi di config.js.'};
+ let h;try{const r=await fetch(url,{method:'POST',body:JSON.stringify({fn,a})});h=await r.json()}
+ catch(e){throw{kode:'JARINGAN',pesan:'Koneksi terputus. Periksa internet, lalu coba lagi.'}}
+ if(h&&h.ok)return h.data;throw h&&h.kode?h:{kode:'GALAT',pesan:'Jawaban server tidak dikenali. Coba lagi.'}}
+
+function tampilMasuk(pesan){$('#isi').hidden=true;$('#masuk').hidden=false;$('#akun').innerHTML='';$('#mPesan').textContent=pesan||'';$('#mNama').focus()}
+async function masuk(){const n=$('#mNama').value.trim(),p=$('#mPin').value.trim(),b=$('#mMasuk');
+ if(!n||!/^\d{4,6}$/.test(p))return $('#mPesan').textContent='Isi nama dan PIN.';
+ b.disabled=true;b.textContent='Memeriksa…';$('#mPesan').textContent='';
+ try{const d=await API('loginPlayer',n,p);if(d.profil.peran=='siswa'){API('logoutPlayer',d.token);throw{pesan:'Akun ini akun siswa. Dashboard hanya untuk guru dan admin.'}}simpanToken(d.token);$('#mPin').value='';muat()}
+ catch(x){$('#mPesan').textContent=x.pesan;$('#mPin').value=''}finally{b.disabled=false;b.textContent='Masuk'}}
+$('#mMasuk').onclick=masuk;$('#mNama').onkeydown=$('#mPin').onkeydown=e=>{if(e.key=='Enter')masuk()};
+$('#mPin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
+
+async function muat(){const n=++nMuat,b=$('#muat');b.disabled=true;b.textContent='Memuat…';
+ try{const d=await API('getClassReport',TOKEN,KELAS);if(n!=nMuat)return;R=d;tampil()}
+ catch(x){if(n!=nMuat)return;if(x.kode=='SESI'||x.kode=='AKSES'&&!R){simpanToken(null);return tampilMasuk(x.pesan)}
+  if(x.kode=='AKSES'){KELAS=null;return muat()}$('#dibuat').textContent=x.pesan}
+ finally{if(n==nMuat){b.disabled=false;b.textContent='Muat ulang'}}}
+$('#muat').onclick=muat;
+
+function tampil(){const d=R;$('#masuk').hidden=true;$('#isi').hidden=false;
+ $('#akun').innerHTML=`<span>${aman(d.pengguna.nama)}</span><button class="btn p" id="keluar">Keluar</button>`;
+ $('#keluar').onclick=()=>{API('logoutPlayer',TOKEN).catch(()=>{});simpanToken(null);R=null;tampilMasuk()};
+ const kl=$('#kelas');kl.innerHTML=[[null,'Semua kelas'],...d.kelasAda.map(k=>[k,'Kelas '+k])].map(([k,t])=>`<button data-k="${k??''}" aria-pressed="${k===d.kelas}">${t}</button>`).join('');
+ kl.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;KELAS=b.dataset.k===''?null:+b.dataset.k;muat()};
+ $('#dibuat').textContent='Data per '+d.dibuat;
+ const r=d.ringkas;$('#kpi').innerHTML=`<div class="utama"><b>${r.ketepatan==null?'–':r.ketepatan+'%'}</b><span>Ketepatan dari ${rb(r.soal)} jawaban</span></div><div><b>${r.siswa}</b><span>Siswa</span></div><div><b>${r.aktif7}</b><span>Bermain dalam 7 hari</span></div><div><b>${rb(r.misi)}</b><span>Misi selesai</span></div>`;
+ $('#gJudul').textContent=d.kelas?`Ketepatan kelas ${d.kelas} per minggu`:'Ketepatan per minggu';
+ $('#grafik').innerHTML=d.mingguan.map(m=>{const n=m.benar+m.salah,p=n?Math.round(m.benar/n*100):null;
+  return `<div class="k" title="Minggu ${tgl(m.minggu)}: ${n} jawaban, ${m.siswaAktif} siswa"><b>${p==null?'–':p+'%'}</b><div class="b ${p==null?'n':warna(p)}" style="height:${p==null?6:Math.max(6,p*1.45)}px"></div><small>${tgl(m.minggu)}<br>${n}</small></div>`}).join('');
+ $('#materi').innerHTML=d.materi.length?d.materi.slice(0,8).map(m=>`<div class="bar"><b>${aman(TOPIK[m.materi]||m.materi)}</b><div class="t"><i class="${warna(m.ketepatan)}" style="width:${m.ketepatan}%"></i></div><span>${m.ketepatan}% · ${m.benar+m.salah}</span></div>`).join(''):'<p class="kosong">Belum ada jawaban.</p>';
+ tabel()}
+
+const KOL=[['nama','Nama'],['kelas','Kelas'],['misi','Misi'],['bintang','Bintang'],['ketepatan','Ketepatan'],['perubahan','Perubahan'],['menit','Waktu main'],['hariLalu','Terakhir main'],['catatan','Catatan']];
+const terakhir=s=>s.hariLalu==null?'Belum main':s.hariLalu==0?'Hari ini':s.hariLalu==1?'Kemarin':s.hariLalu+' hari lalu';
+const catatan=s=>[s.hariLalu==null||s.hariLalu>=7?'<span class="tag y">Jarang main</span>':'',s.ketepatan!=null&&s.ketepatan<60&&s.benar+s.salah>=10?'<span class="tag">Perlu bimbingan</span>':''].join('');
+function tabel(){const q=$('#cari').value.trim().toLowerCase(),k=URUT.k,a=URUT.a;
+ const nilai=s=>k=='catatan'?catatan(s).length:k=='hariLalu'?(s.hariLalu??1e9):s[k];
+ const rows=R.siswa.filter(s=>s.nama.toLowerCase().includes(q)).sort((x,y)=>{const u=nilai(x),v=nilai(y);if(u==v)return x.nama.localeCompare(y.nama);if(u==null)return 1;if(v==null)return -1;return(typeof u=='string'?u.localeCompare(v):u-v)*a});
+ $('#tabel').innerHTML=`<thead><tr>${KOL.map(([c,t])=>`<th ${c==k?`aria-sort="${a>0?'ascending':'descending'}"`:''}><button data-s="${c}">${t}</button></th>`).join('')}</tr></thead><tbody>${rows.map(s=>`<tr tabindex="0" data-id="${aman(s.id)}"><td class="n">${aman(s.nama)}</td><td>${s.kelas}</td><td>${s.misi}</td><td>${s.bintang}</td><td>${s.ketepatan==null?'–':`<div class="mini"><div class="t"><i class="${warna(s.ketepatan)}" style="width:${s.ketepatan}%"></i></div>${s.ketepatan}%</div>`}</td><td>${s.perubahan==null?'–':s.perubahan>0?`<span class="naik">+${s.perubahan} poin</span>`:s.perubahan<0?`<span class="turun">${s.perubahan} poin</span>`:'Tetap'}</td><td>${s.menit} menit</td><td>${terakhir(s)}</td><td>${catatan(s)}</td></tr>`).join('')}</tbody>`;
+ if(!rows.length)$('#tabel').insertAdjacentHTML('beforeend',`<tbody><tr><td colspan="9" class="kosong">${R.siswa.length?'Tidak ada nama yang cocok.':'Belum ada siswa di kelas ini.'}</td></tr></tbody>`)}
+$('#cari').oninput=tabel;
+$('#tabel').onclick=e=>{const s=e.target.closest('[data-s]');if(s){const c=s.dataset.s;URUT={k:c,a:URUT.k==c?-URUT.a:(['nama','kelas'].includes(c)?1:-1)};return tabel()}const r=e.target.closest('tr[data-id]');if(r)rinci(r.dataset.id)};
+$('#tabel').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.id)rinci(e.target.dataset.id)};
+
+let asal=null;
+async function rinci(id){asal=document.activeElement;const l=$('#laci'),p=$('#laciIsi');l.hidden=false;p.innerHTML='<p class="kosong">Memuat…</p>';
+ try{const d=await API('getStudentDetail',TOKEN,id),bin=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+  p.innerHTML=`<div class="ats"><div><h2 id="lNama">${aman(d.nama)}</h2><p>Kelas ${d.kelas} · ${rb(d.xp)} XP · ${rb(d.koin)} koin</p></div><button class="btn p" id="tutup">Tutup</button></div>
+  <h3>Ketepatan per materi</h3>${d.materi.length?d.materi.map(m=>`<div class="bar"><b>${aman(TOPIK[m.materi]||m.materi)}</b><div class="t"><i class="${warna(m.ketepatan)}" style="width:${m.ketepatan}%"></i></div><span>${m.ketepatan}% · ${m.benar+m.salah}</span></div>`).join(''):'<p class="kosong">Belum ada jawaban.</p>'}
+  <h3>Misi selesai (${d.misi.length} dari 35)</h3>${d.misi.length?`<table><tbody>${d.misi.map(m=>`<tr><td>${aman(m.misi)}</td><td class="bintang" aria-label="${m.bintang} bintang">${bin(m.bintang)}</td><td>${m.main}× main</td></tr>`).join('')}</tbody></table>`:'<p class="kosong">Belum ada.</p>'}
+  <h3>Permainan terakhir</h3>${d.permainan.length?`<div class="scroll"><table><thead><tr><th style="padding:8px">Waktu</th><th style="padding:8px">Misi</th><th style="padding:8px">Benar / salah</th><th style="padding:8px">Hasil</th></tr></thead><tbody>${d.permainan.map(g=>`<tr><td>${aman(g.waktu)}</td><td>${aman(g.misi)}</td><td>${g.benar} / ${g.salah}</td><td>${g.selesai?`<span class="bintang">${bin(+g.bintang||0)}</span>`:'Tidak selesai'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="kosong">Belum ada.</p>'}`;
+  $('#tutup').onclick=tutup;$('#tutup').focus()}
+ catch(x){if(x.kode=='SESI'){tutup();simpanToken(null);return tampilMasuk(x.pesan)}p.innerHTML=`<div class="ats"><div><h2 id="lNama">Rincian siswa</h2><p class="pesan">${aman(x.pesan)}</p></div><button class="btn p" id="tutup">Tutup</button></div>`;$('#tutup').onclick=tutup}}
+function tutup(){$('#laci').hidden=true;asal&&asal.focus&&asal.focus()}
+$('#laci').onclick=e=>{if(e.target.id=='laci')tutup()};document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#laci').hidden)tutup()});
+
+if(TOKEN)muat();else tampilMasuk();
+}
+</script>
+</body>
+</html>
